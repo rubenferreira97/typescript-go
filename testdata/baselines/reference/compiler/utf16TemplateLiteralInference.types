@@ -5,12 +5,12 @@ type Heads<S> = S extends `${infer C}${infer R}` ? [C, R] : never;
 >Heads : Heads<S>
 
 type A = Heads<"😀abc">;
->A : ["\uD83D", "\uDE00abc"]
+>A : ["😀", "abc"]
 
 declare let a: A;
->a : ["\uD83D", "\uDE00abc"]
+>a : ["😀", "abc"]
 
 const chk: ["😀", "abc"] = a;
 >chk : ["😀", "abc"]
->a : ["\uD83D", "\uDE00abc"]
+>a : ["😀", "abc"]
 
